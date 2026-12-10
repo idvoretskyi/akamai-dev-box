@@ -30,6 +30,10 @@ jobs:
         run: tofu validate
         working-directory: tofu
 
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: "3.12"
+
       - name: Render cloud-init and check YAML, schema, bash -n, shellcheck, size
         run: |
           python3 -m pip install --user --quiet --require-hashes --only-binary=:all: -r .github/workflows/requirements-cloud-init.txt
